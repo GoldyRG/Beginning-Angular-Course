@@ -1,6 +1,7 @@
 import { TitleCasePipe } from '@angular/common';
-import { Component, input, output } from '@angular/core';
-import { Trail } from './types';
+import { Component, inject, input, output } from '@angular/core';
+import { Favorites } from './favorites';
+import { TrailModel } from './types';
 
 @Component({
   selector: 'app-trails-trail-card',
@@ -14,10 +15,12 @@ import { Trail } from './types';
   },
 })
 export class TrailCard {
-  readonly trail = input.required<Trail>();
+  readonly trail = input.required<TrailModel>();
   readonly favoriteToggled = output<void>();
+  protected readonly favorites = inject(Favorites);
 
-  toggleFavorite(): void {
+  protected toggleFavorite(): void {
+    this.favorites.toggleFavorite(this.trail().id);
     this.favoriteToggled.emit();
   }
 }

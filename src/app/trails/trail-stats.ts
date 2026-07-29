@@ -1,6 +1,6 @@
 import { TitleCasePipe } from '@angular/common';
 import { Component, computed, input } from '@angular/core';
-import { Trail } from './types';
+import { TrailModel } from './types';
 
 @Component({
   selector: 'app-trail-stats',
@@ -38,7 +38,7 @@ import { Trail } from './types';
   `,
 })
 export class TrailStats {
-  readonly trailList = input.required<Trail[]>();
+  readonly trailList = input.required<TrailModel[]>();
 
   readonly trailStats = computed(() => {
     const trails = this.trailList();
